@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>I Love You</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* IMAGE */
+img {
+  width: 120%;
+  max-width: 620px;
+      border-radius: 20px;
+      box-shadow: 0 0 40px hotpink;
+      animation: reveal 1.5s ease;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: scale(0.6); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* LOVE TEXT */
+    .love-text {
+      margin-top: 25px;
+      font-size: 40px;
+      font-weight: bold;
+      background: linear-gradient(45deg, white, hotpink);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glowText 2s infinite alternate;
+    }
+
+    @keyframes glowText {
+      from {
+        text-shadow: 0 0 10px hotpink;
+      }
+      to {
+        text-shadow: 0 0 25px hotpink;
+      }
+    }
+
+    /* FLOATING HEARTS */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<img src="gif4.gif" alt="cute gif" style="width: 300px; margin-top: 50px; border-radius: 100px; animation: fadeIn 20s;">
+<body>
+<audio id="bg-music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bg-music");
+
+  // Try to autoplay
+  music.volume = 0.7;
+  music.play().catch(() => {
+    // If autoplay is blocked, play on first click
+    document.addEventListener("click", () => {
+      music.play();
+    }, { once: true });
+  });
+</script>
+
+  <!-- IMAGE -->
+  <img src="her.jpg" alt="My Love">
+
+  <!-- LOVE TEXT -->
+  <div class="love-text">
+    I love you 💗
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>

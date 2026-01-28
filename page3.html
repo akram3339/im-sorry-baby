@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Page 3</title>
+
+  <style>
+    body {
+      background: black;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    img {
+      width: 220px;
+      margin-bottom: 40px;
+      border-radius: 20px;
+    }
+
+    a {
+      width: 80%;
+      max-width: 400px;
+      padding: 25px;
+      font-size: 22px;
+      background: white;
+      color: black;
+      border: 3px solid hotpink;
+      border-radius: 50px;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 0 25px hotpink;
+    }
+  </style>
+</head>
+
+<body>
+<audio id="bg-music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bg-music");
+
+  // Try to autoplay
+  music.volume = 0.7;
+  music.play().catch(() => {
+    // If autoplay is blocked, play on first click
+    document.addEventListener("click", () => {
+      music.play();
+    }, { once: true });
+  });
+</script>
+
+  <img src="gif2.gif" alt="cute gif">
+
+  <a href="page4.html">
+    one last time 🥰
+  </a>
+
+</body>
+</html>

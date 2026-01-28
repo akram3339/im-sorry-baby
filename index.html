@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>For You</title>
+
+  <style>
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* STARS BACKGROUND */
+    body::before {
+      content: "";
+      position: fixed;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(white 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.15;
+      animation: starsMove 60s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes starsMove {
+      from { transform: translate(0, 0); }
+      to { transform: translate(-50%, -50%); }
+    }
+
+    /* BUTTON */
+    button {
+      width: 80%;
+      max-width: 400px;
+      padding: 25px;
+      font-size: 22px;
+      background: white;
+      color: black;
+      border: 3px solid hotpink;
+      border-radius: 50px;
+      cursor: pointer;
+      animation: glow 1.5s infinite alternate;
+      box-shadow: 0 0 25px hotpink;
+    }
+
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 15px hotpink;
+      }
+      to {
+        box-shadow: 0 0 40px hotpink;
+      }
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<img src="gif1.gif" alt="cute gif" style="width: 200px; margin-top: 50px; border-radius: 500px; animation: fadeIn 20s;">
+<body>
+<audio id="bg-music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bg-music");
+
+  // Try to autoplay
+  music.volume = 0.7;
+  music.play().catch(() => {
+    // If autoplay is blocked, play on first click
+    document.addEventListener("click", () => {
+      music.play();
+    }, { once: true });
+  });
+</script>
+
+<button onclick="location.href='page2.html'">
+
+
+    click to see what’s waiting for u 💗
+  </button>
+<script>
+function shoot() {
+  const star = document.createElement("div");
+  star.className = "shooting-star";
+  star.style.top = Math.random() * 50 + "vh";
+  star.style.left = Math.random() * 30 + "vw";
+
+  document.body.appendChild(star);
+
+  setTimeout(() => {
+    star.remove();
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
